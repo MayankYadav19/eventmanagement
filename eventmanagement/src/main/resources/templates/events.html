@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 15px;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            max-width: 600px;
+        }
+        li {
+            background: #fff;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .delete-btn {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border: 1px solid #e74c3c;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        .delete-btn:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Event Management System</h1>
+
+<!-- Form to create a new event -->
+<form action="#" th:action="@{/events-view}" th:object="${event}" method="post">
+    <h2>Add New Event</h2>
+
+    <label>Title:</label>
+    <input type="text" name="title" required />
+
+    <label>Description:</label>
+    <input type="text" name="description" />
+
+    <label>Location:</label>
+    <input type="text" name="location" />
+
+    <label>Date:</label>
+    <input type="date" name="eventDate" />
+
+    <button type="submit">Save Event</button>
+</form>
+
+<!-- List of existing events -->
+<h2>Existing Events</h2>
+<ul>
+    <li th:each="event : ${events}">
+        <div>
+            <strong th:text="${event.title}">Event Title</strong> -
+            <span th:text="${event.description}">Description</span>
+            (<span th:text="${event.location}">Location</span>)
+        </div>
+
+        <!-- Updated Delete Link with absolute path mapping -->
+        <a th:href="@{'/events-view/delete/' + ${event.id}}" class="delete-btn">Delete</a>
+    </li>
+</ul>
+
+</body>
+</html>
